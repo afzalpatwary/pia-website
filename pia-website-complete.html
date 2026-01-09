@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>pia - Endlich. Einfach. Einreichen.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+      @import url("https://fonts.googleapis.com/css2?family=Karla:wght@200;300;400;500;600;700;800&display=swap");
+
+      * {
+        font-family: "Inter", sans-serif;
+      }
+      body {
+        overflow-x: hidden !important;
+      }
+      .ff-Karla {
+        font-family: "Karla", sans-serif;
+      }
+
+      .bg-primary-cyan {
+        background-color: #3dd5d1;
+      }
+
+      .bg-primary-purple {
+        background-color: #3e04a5;
+      }
+
+      .text-primary-purple {
+        color: #3e04a5;
+      }
+
+      .bg-primary-purple-dark {
+        background-color: #3e04a5;
+      }
+
+      .border-primary-cyan {
+        border-color: #3dd5d1;
+      }
+
+      /* Smooth Transitions */
+      * {
+        transition: all 0.3s ease;
+      }
+
+      /* Button Hover Effects */
+      button,
+      .btn {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      button:hover,
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      button:active,
+      .btn:active {
+        transform: translateY(0);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Link Hover Effects */
+      a {
+        transition: all 0.3s ease;
+      }
+
+      a:hover {
+        transform: translateX(2px);
+      }
+
+      /* Mobile Menu */
+      .mobile-menu {
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .mobile-menu.closed {
+        transform: translateX(100%);
+      }
+
+      .mobile-menu.open {
+        transform: translateX(0);
+      }
+
+      body.menu-open {
+        overflow: hidden;
+      }
+
+      /* Modal */
+      .modal {
+        display: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .modal.active {
+        display: flex;
+        opacity: 1;
+      }
+
+      /* FAQ Accordion */
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .faq-answer.open {
+        max-height: 500px;
+        transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .faq-icon {
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .faq-icon.rotate-180 {
+        transform: rotate(180deg);
+      }
+
+      /* Scroll Animations */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .fade-in-left {
+        opacity: 0;
+        transform: translateX(-30px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      .fade-in-left.visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .fade-in-right {
+        opacity: 0;
+        transform: translateX(30px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      .fade-in-right.visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .scale-in {
+        opacity: 0;
+        transform: scale(0.9);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+
+      .scale-in.visible {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* Image Hover Effects */
+      .image-hover {
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .image-hover:hover {
+        transform: scale(1.05);
+      }
+
+      /* Card Hover Effects */
+      .card-hover {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Stagger Animation Delays */
+      .stagger-1 {
+        transition-delay: 0.1s;
+      }
+      .stagger-2 {
+        transition-delay: 0.2s;
+      }
+      .stagger-3 {
+        transition-delay: 0.3s;
+      }
+      .stagger-4 {
+        transition-delay: 0.4s;
+      }
+      .stagger-5 {
+        transition-delay: 0.5s;
+      }
+      .stagger-6 {
+        transition-delay: 0.6s;
+      }
+
+      /* Smooth Scroll */
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+  </head>
+  <body class="bg-white">
+    <!-- header-area -->
+    <div
+      class="header-area w-full bg-cover bg-center bg-no-repeat max-w-[1840px] mx-auto lg:mt-[40px] lg:rounded-[24px]"
+      style="background-image: url('assets/header-bg.png')"
+    >
+      <!-- Navigation -->
+      <header class="bg-transparent py-[22px]">
+        <div class="max-w-7xl mx-auto px-4 py-3 sm:py-4">
+          <nav class="flex items-center justify-between">
+            <div class="flex items-center gap-8 lg:gap-12">
+              <a
+                href="#"
+                class="bg-primary-purple rounded-full w-10 h-10 sm:w-[104px] sm:h-[104px] flex items-center justify-center flex-shrink-0 hover:scale-105 transition-transform duration-300"
+              >
+                <img src="assets/pia-round-logo 1.svg" alt="logo" />
+              </a>
+              <div class="hidden md:flex items-center gap-6 lg:gap-8">
+                <a
+                  href="#about"
+                  class="text-white font-medium text-[18px] xl:text-[24px] hover:scale-105"
+                  >About pia</a
+                >
+                <a
+                  href="#works"
+                  class="text-white font-medium text-[18px] xl:text-[24px] hover:scale-105"
+                  >How it works</a
+                >
+                <a
+                  href="#benefits"
+                  class="text-white font-medium text-[18px] xl:text-[24px] hover:scale-105"
+                  >Our benefits</a
+                >
+              </div>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-3">
+              <a
+                href="#"
+                class="hidden sm:inline-block hover:scale-105 transition-transform duration-300 rounded-xs"
+              >
+                <img
+                  src="assets/apple-app.svg"
+                  alt="Download on App Store"
+                  class="rounded-[10px]"
+                />
+              </a>
+              <a
+                href="#"
+                class="hidden sm:inline-block hover:scale-105 transition-transform duration-300 rounded-xs"
+              >
+                <img
+                  src="assets/google-play.svg"
+                  alt="Get it on Google Play"
+                  class="rounded-[10px]"
+                />
+              </a>
+              <button
+                id="hamburger"
+                class="md:hidden text-white p-2 hover:scale-110 transition-transform duration-300"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
+                </svg>
+              </button>
+            </div>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Mobile Menu -->
+      <div
+        id="mobileMenu"
+        class="mobile-menu closed fixed inset-y-0 right-0 w-64 bg-primary-purple z-50 shadow-xl md:hidden"
+      >
+        <div class="flex flex-col h-full">
+          <div
+            class="flex items-center justify-between p-4 border-b border-white/20"
+          >
+            <span class="text-white font-bold text-lg">Menu</span>
+            <button
+              id="closeMenu"
+              class="text-white p-2 hover:rotate-90 transition-transform duration-300"
+            >
+              <svg
+                class="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+          <nav class="flex flex-col p-6 space-y-4">
+            <a
+              href="#about"
+              class="text-white font-medium text-base hover:translate-x-2 transition-transform duration-300"
+              >About pia</a
+            >
+            <a
+              href="#works"
+              class="text-white font-medium text-base hover:translate-x-2 transition-transform duration-300"
+              >How it works</a
+            >
+            <a
+              href="#benefits"
+              class="text-white font-medium text-base hover:translate-x-2 transition-transform duration-300"
+              >Our benefits</a
+            >
+            <div class="pt-4 border-t border-white/20 space-y-3">
+              <a
+                href="#"
+                class="block hover:scale-105 transition-transform duration-300"
+              >
+                <img
+                  src="assets/apple-app.svg"
+                  alt="Download on App Store"
+                  class="rounded-[10px]"
+                />
+              </a>
+              <a
+                href="#"
+                class="block hover:scale-105 transition-transform duration-300"
+              >
+                <img
+                  src="assets/google-play.svg"
+                  alt="Get it on Google Play"
+                  class="rounded-[10px]"
+                />
+              </a>
+            </div>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Overlay -->
+      <div
+        id="menuOverlay"
+        class="fixed inset-0 bg-black/50 z-40 hidden md:hidden"
+      ></div>
+
+      <!-- Hero Section -->
+      <section class="relative">
+        <div class="hero-bg py-12 sm:py-16 lg:py-[125px]">
+          <div class="max-w-7xl mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+              <div>
+                <h1
+                  class="fade-in text-primary-purple text-4xl sm:text-5xl lg:text-6xl font-medium leading-tight mb-4 sm:mb-6 ff-Karla"
+                >
+                  Endlich. <b>Einfach.</b><br />Einreichen.
+                </h1>
+                <p
+                  class="fade-in stagger-1 text-white text-base sm:text-lg mb-6 sm:mb-8 leading-relaxed"
+                >
+                  pia is an innovative web app that digitizes and simplifies
+                  healthcare cost management. It allows users to quickly scan
+                  medical bills, submit them digitally, and conveniently track
+                  their processing status.
+                </p>
+                <div
+                  class="fade-in stagger-2 bg-primary-purple rounded-2xl p-5 sm:p-6 mb-6 sm:mb-8 inline-block mb-[35px]"
+                >
+                  <ul class="space-y-3">
+                    <li
+                      class="flex items-start gap-2 font-semibold text-white text-sm items-center sm:text-[18px]"
+                    >
+                      <svg
+                        width="6"
+                        height="6"
+                        viewBox="0 0 17 17"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M6.82913 0.454373C7.56686 -0.151453 8.62991 -0.151453 9.36765 0.454373L9.80125 0.810442C10.1905 1.1301 10.6861 1.29111 11.1889 1.26131L11.7489 1.2281C12.7019 1.17161 13.5619 1.79646 13.8027 2.72021L13.9442 3.26314C14.0712 3.75055 14.3774 4.17209 14.8017 4.44352L15.2744 4.74586C16.0785 5.26028 16.407 6.2713 16.0588 7.16014L15.8542 7.68255C15.6704 8.15154 15.6704 8.67259 15.8542 9.14158L16.0588 9.66399C16.407 10.5528 16.0785 11.5638 15.2744 12.0783L14.8017 12.3806C14.3774 12.652 14.0712 13.0736 13.9442 13.561L13.8027 14.1039C13.5619 15.0277 12.7019 15.6525 11.7489 15.596L11.1889 15.5628C10.6861 15.533 10.1905 15.694 9.80125 16.0137L9.36765 16.3698C8.62991 16.9756 7.56686 16.9756 6.82913 16.3698L6.39553 16.0137C6.00626 15.694 5.51072 15.533 5.00791 15.5628L4.44783 15.596C3.49489 15.6525 2.63487 15.0277 2.39412 14.1039L2.25262 13.561C2.1256 13.0736 1.81933 12.652 1.39503 12.3806L0.922399 12.0783C0.11825 11.5638 -0.210249 10.5528 0.137952 9.66399L0.342604 9.14158C0.52633 8.67259 0.52633 8.15154 0.342604 7.68255L0.137952 7.16014C-0.210249 6.2713 0.118251 5.26028 0.922399 4.74586L1.39503 4.44352C1.81933 4.17209 2.1256 3.75055 2.25262 3.26314L2.39412 2.72021C2.63487 1.79646 3.49489 1.17161 4.44783 1.2281L5.00791 1.26131C5.51072 1.29111 6.00627 1.1301 6.39553 0.810442L6.82913 0.454373Z"
+                          fill="white"
+                        />
+                      </svg>
+
+                      <span>Digital efficiency</span>
+                    </li>
+                    <li
+                      class="flex items-start gap-2 font-semibold text-white text-sm items-center sm:text-[18px]"
+                    >
+                      <svg
+                        width="6"
+                        height="6"
+                        viewBox="0 0 17 17"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M6.82913 0.454373C7.56686 -0.151453 8.62991 -0.151453 9.36765 0.454373L9.80125 0.810442C10.1905 1.1301 10.6861 1.29111 11.1889 1.26131L11.7489 1.2281C12.7019 1.17161 13.5619 1.79646 13.8027 2.72021L13.9442 3.26314C14.0712 3.75055 14.3774 4.17209 14.8017 4.44352L15.2744 4.74586C16.0785 5.26028 16.407 6.2713 16.0588 7.16014L15.8542 7.68255C15.6704 8.15154 15.6704 8.67259 15.8542 9.14158L16.0588 9.66399C16.407 10.5528 16.0785 11.5638 15.2744 12.0783L14.8017 12.3806C14.3774 12.652 14.0712 13.0736 13.9442 13.561L13.8027 14.1039C13.5619 15.0277 12.7019 15.6525 11.7489 15.596L11.1889 15.5628C10.6861 15.533 10.1905 15.694 9.80125 16.0137L9.36765 16.3698C8.62991 16.9756 7.56686 16.9756 6.82913 16.3698L6.39553 16.0137C6.00626 15.694 5.51072 15.533 5.00791 15.5628L4.44783 15.596C3.49489 15.6525 2.63487 15.0277 2.39412 14.1039L2.25262 13.561C2.1256 13.0736 1.81933 12.652 1.39503 12.3806L0.922399 12.0783C0.11825 11.5638 -0.210249 10.5528 0.137952 9.66399L0.342604 9.14158C0.52633 8.67259 0.52633 8.15154 0.342604 7.68255L0.137952 7.16014C-0.210249 6.2713 0.118251 5.26028 0.922399 4.74586L1.39503 4.44352C1.81933 4.17209 2.1256 3.75055 2.25262 3.26314L2.39412 2.72021C2.63487 1.79646 3.49489 1.17161 4.44783 1.2281L5.00791 1.26131C5.51072 1.29111 6.00627 1.1301 6.39553 0.810442L6.82913 0.454373Z"
+                          fill="white"
+                        />
+                      </svg>
+                      <span>Integrated payment function</span>
+                    </li>
+                    <li
+                      class="flex items-start gap-2 font-semibold text-white text-sm items-center sm:text-[18px]"
+                    >
+                      <svg
+                        width="6"
+                        height="6"
+                        viewBox="0 0 17 17"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M6.82913 0.454373C7.56686 -0.151453 8.62991 -0.151453 9.36765 0.454373L9.80125 0.810442C10.1905 1.1301 10.6861 1.29111 11.1889 1.26131L11.7489 1.2281C12.7019 1.17161 13.5619 1.79646 13.8027 2.72021L13.9442 3.26314C14.0712 3.75055 14.3774 4.17209 14.8017 4.44352L15.2744 4.74586C16.0785 5.26028 16.407 6.2713 16.0588 7.16014L15.8542 7.68255C15.6704 8.15154 15.6704 8.67259 15.8542 9.14158L16.0588 9.66399C16.407 10.5528 16.0785 11.5638 15.2744 12.0783L14.8017 12.3806C14.3774 12.652 14.0712 13.0736 13.9442 13.561L13.8027 14.1039C13.5619 15.0277 12.7019 15.6525 11.7489 15.596L11.1889 15.5628C10.6861 15.533 10.1905 15.694 9.80125 16.0137L9.36765 16.3698C8.62991 16.9756 7.56686 16.9756 6.82913 16.3698L6.39553 16.0137C6.00626 15.694 5.51072 15.533 5.00791 15.5628L4.44783 15.596C3.49489 15.6525 2.63487 15.0277 2.39412 14.1039L2.25262 13.561C2.1256 13.0736 1.81933 12.652 1.39503 12.3806L0.922399 12.0783C0.11825 11.5638 -0.210249 10.5528 0.137952 9.66399L0.342604 9.14158C0.52633 8.67259 0.52633 8.15154 0.342604 7.68255L0.137952 7.16014C-0.210249 6.2713 0.118251 5.26028 0.922399 4.74586L1.39503 4.44352C1.81933 4.17209 2.1256 3.75055 2.25262 3.26314L2.39412 2.72021C2.63487 1.79646 3.49489 1.17161 4.44783 1.2281L5.00791 1.26131C5.51072 1.29111 6.00627 1.1301 6.39553 0.810442L6.82913 0.454373Z"
+                          fill="white"
+                        />
+                      </svg>
+                      <span
+                        >Time savings and overview<br class="hidden sm:inline"
+                      /></span>
+                    </li>
+                    <li
+                      class="flex items-start gap-2 font-semibold text-white text-sm items-center sm:text-[18px]"
+                    >
+                      <svg
+                        width="6"
+                        height="6"
+                        viewBox="0 0 17 17"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M6.82913 0.454373C7.56686 -0.151453 8.62991 -0.151453 9.36765 0.454373L9.80125 0.810442C10.1905 1.1301 10.6861 1.29111 11.1889 1.26131L11.7489 1.2281C12.7019 1.17161 13.5619 1.79646 13.8027 2.72021L13.9442 3.26314C14.0712 3.75055 14.3774 4.17209 14.8017 4.44352L15.2744 4.74586C16.0785 5.26028 16.407 6.2713 16.0588 7.16014L15.8542 7.68255C15.6704 8.15154 15.6704 8.67259 15.8542 9.14158L16.0588 9.66399C16.407 10.5528 16.0785 11.5638 15.2744 12.0783L14.8017 12.3806C14.3774 12.652 14.0712 13.0736 13.9442 13.561L13.8027 14.1039C13.5619 15.0277 12.7019 15.6525 11.7489 15.596L11.1889 15.5628C10.6861 15.533 10.1905 15.694 9.80125 16.0137L9.36765 16.3698C8.62991 16.9756 7.56686 16.9756 6.82913 16.3698L6.39553 16.0137C6.00626 15.694 5.51072 15.533 5.00791 15.5628L4.44783 15.596C3.49489 15.6525 2.63487 15.0277 2.39412 14.1039L2.25262 13.561C2.1256 13.0736 1.81933 12.652 1.39503 12.3806L0.922399 12.0783C0.11825 11.5638 -0.210249 10.5528 0.137952 9.66399L0.342604 9.14158C0.52633 8.67259 0.52633 8.15154 0.342604 7.68255L0.137952 7.16014C-0.210249 6.2713 0.118251 5.26028 0.922399 4.74586L1.39503 4.44352C1.81933 4.17209 2.1256 3.75055 2.25262 3.26314L2.39412 2.72021C2.63487 1.79646 3.49489 1.17161 4.44783 1.2281L5.00791 1.26131C5.51072 1.29111 6.00627 1.1301 6.39553 0.810442L6.82913 0.454373Z"
+                          fill="white"
+                        />
+                      </svg>
+                      <span
+                        >pia will be available very soon<br
+                          class="hidden sm:inline"
+                      /></span>
+                    </li>
+                  </ul>
+                </div>
+                <div
+                  class="fade-in stagger-3 flex flex-col sm:flex-row items-start sm:items-center gap-4"
+                >
+                  <button
+                    class="bg-white text-primary-purple font-semibold px-6 sm:px-8 py-3 rounded-full text-sm sm:text-base"
+                  >
+                    Explore More
+                  </button>
+                  <button
+                    id="watchVideoBtn"
+                    class="flex items-center gap-2 text-white font-medium text-sm sm:text-base hover:shadow-none hover:gap-2 transition-all duration-300"
+                  >
+                    <svg
+                      class="w-5 h-5 sm:w-6 sm:h-6"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      />
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M10 8l6 4-6 4V8z"
+                      />
+                    </svg>
+                    <span>Watch Video</span>
+                  </button>
+                </div>
+              </div>
+              <div class="relative mt-8 lg:mt-0">
+                <img
+                  src="assets/mockups.png"
+                  alt="pia app interface"
+                  class="scale-in w-full max-w-md lg:max-w-lg mx-auto image-hover lg:-mb-[230px]"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <img
+          class="absolute bottom-[35px] left-[35%]"
+          src="assets/drw-shape.svg"
+          alt="drw-shape"
+        />
+      </section>
+
+      <!-- Video Modal -->
+      <div
+        id="videoModal"
+        class="modal fixed inset-0 bg-black/80 z-50 items-center justify-center p-4"
+      >
+        <div class="relative w-full max-w-4xl">
+          <button
+            id="closeVideoModal"
+            class="absolute -top-10 right-0 text-white hover:rotate-90 transition-all duration-300"
+          >
+            <svg
+              class="w-8 h-8"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+          <div class="bg-black rounded-lg overflow-hidden aspect-video">
+            <iframe
+              id="videoFrame"
+              class="w-full h-full"
+              src=""
+              frameborder="0"
+              allow="autoplay; encrypted-media"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- header-area - end -->
+
+    <!-- Medical Bills Section -->
+    <section
+      id="about"
+      class="pt-12 sm:pt-16 lg:pt-20 bg-white mt-[100px] w-full bg-cover bg-top bg-no-repeat"
+      style="background-image: url('assets/section2-bg.jpg')"
+    >
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+          <div class="order-2 lg:order-1">
+            <img
+              src="assets/iPhone14Pro.png"
+              alt="Add invoice screen"
+              class="fade-in-left w-full max-w-xs sm:max-w-sm mx-auto image-hover"
+            />
+          </div>
+          <div class="order-1 lg:order-2">
+            <h2
+              class="fade-in-right text-gray-900 text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4 sm:mb-6 ff-Karla"
+            >
+              Manage medical bills stress-free: How pia makes your life easier
+            </h2>
+            <p
+              class="fade-in-right stagger-1 text-gray-600 text-base sm:text-lg leading-relaxed mb-6 sm:mb-8"
+            >
+              Managing medical bills, submitting claims to private health
+              insurance (PKV), or applying for benefits – all of this can
+              quickly become confusing and time-consuming. This is where pia
+              comes in: the innovative app that digitizes and radically
+              simplifies this process. Whether you're privately insured, a civil
+              servant, or self-employed – with pia, you save valuable time and
+              stay on top of things at all times.
+            </p>
+            <button
+              class="fade-in-right stagger-2 bg-[#3E04A5] text-white font-semibold px-6 sm:px-8 py-3 rounded-full text-sm sm:text-base"
+            >
+              Discover More
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How Billing Works -->
+    <section id="works" class="py-12 sm:py-16 lg:py-24">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="mb-12 sm:mb-16 lg:flex gap-10 items-center">
+          <h2
+            class="fade-in text-gray-900 text-3xl sm:text-4xl lg:text-5xl font-bold mb-3 sm:mb-8 lg:mb-0 lg:max-w-[50%] ff-Karla"
+          >
+            How billing with pia works
+          </h2>
+          <p
+            class="fade-in stagger-1 text-[#656C7B] text-base sm:text-lg max-w-3xl lg:max-w-[50%]"
+          >
+            With pia, submitting your medical bills is child's play.pia takes
+            care of submitting them to private health insurance, receiving
+            medical assistance, and ensuring timely payment of bills.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Step 1 -->
+          <div
+            class="fade-in stagger-1 bg-white rounded-3xl p-6 sm:p-8 text-center card-hover"
+          >
+            <div class="bg-[#4BCFDF] rounded-2xl px-4 pt-10 mb-4 sm:mb-6">
+              <h3 class="text-white text-lg sm:text-xl font-bold mb-2 sm:mb-4">
+                What Is Pia
+              </h3>
+              <img
+                src="assets/mockup-1.png"
+                alt="Step 1"
+                class="w-full max-w-[200px] sm:max-w-xs mx-auto image-hover"
+              />
+            </div>
+            <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+              Security pertains to the protection of data, while privacy
+              pertains to the protection of the individual user.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div
+            class="fade-in stagger-1 bg-white rounded-3xl p-6 sm:p-8 text-center card-hover"
+          >
+            <div class="bg-[#4BCFDF] rounded-2xl px-4 pt-10 mb-4 sm:mb-6">
+              <h3 class="text-white text-lg sm:text-xl font-bold mb-2 sm:mb-4">
+                Who is Pia Suitable For
+              </h3>
+              <img
+                src="assets/mockup-2.png"
+                alt="Step 1"
+                class="w-full max-w-[200px] sm:max-w-xs mx-auto image-hover"
+              />
+            </div>
+            <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+              Security pertains to the protection of data, while privacy
+              pertains to the protection of the individual user.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div
+            class="fade-in stagger-1 bg-white rounded-3xl p-6 sm:p-8 text-center card-hover"
+          >
+            <div class="bg-[#4BCFDF] rounded-2xl px-4 pt-10 mb-4 sm:mb-6">
+              <h3 class="text-white text-lg sm:text-xl font-bold mb-2 sm:mb-4">
+                How Does The App Work
+              </h3>
+              <img
+                src="assets/mockup-3.png"
+                alt="Step 1"
+                class="w-full max-w-[200px] sm:max-w-xs mx-auto image-hover"
+              />
+            </div>
+            <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+              Security pertains to the protection of data, while privacy
+              pertains to the protection of the individual user.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why pia Section -->
+    <section id="benefits" class="py-12 sm:py-16 lg:py-20">
+      <div
+        class="section-bg w-full bg-cover bg-no-repeat bg-bottom bg-[#3E04A5] max-w-[1840px] mx-auto rounded-[24px]"
+        style="background-image: url('assets/section-3bg.jpg')"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-end">
+            <div class="py-[140px]">
+              <h2
+                class="fade-in-left text-white text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4 sm:mb-6 ff-Karla"
+              >
+                Why is pia the best solution?
+              </h2>
+              <p
+                class="fade-in-left stagger-1 text-white text-base sm:text-lg leading-relaxed mb-6 sm:mb-8"
+              >
+                The web app offers numerous advantages that make it the perfect
+                choice for anyone who wants to manage their healthcare costs
+                efficiently: Time savings: No more piles of paperwork – digitize
+                and submit in just a few clicks. Overview: All invoices in one
+                place, accessible at any time. Security: Your data is protected
+                in compliance with GDPR. Reminder function: Never miss deadlines
+                again – pia reminds you in good time.
+              </p>
+              <button
+                class="fade-in-left stagger-2 bg-white text-primary-purple font-semibold px-6 sm:px-8 py-3 rounded-full text-sm sm:text-base"
+              >
+                Discover More
+              </button>
+            </div>
+            <div class="mt-8 lg:mt-0">
+              <img
+                src="assets/iPhone14Pro2.png"
+                alt="pia benefits"
+                class="fade-in-right w-full max-w-xs sm:max-w-sm mx-auto image-hover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Challenges Section -->
+    <section
+      class="py-12 sm:py-16 lg:py-20 bg-white w-full bg-cover bg-top bg-no-repeat"
+      style="background-image: url('assets/section4-bg.jpg')"
+    >
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+          <div class="order-2 lg:order-1">
+            <img
+              src="assets/iPhone14Pro3.png"
+              alt="Service invoices"
+              class="fade-in-left w-full max-w-xs sm:max-w-sm mx-auto image-hover"
+            />
+          </div>
+          <div class="order-1 lg:order-2">
+            <h2
+              class="fade-in-right text-gray-900 text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4 sm:mb-6 ff-Karla"
+            >
+              Challenges in managing healthcare costs
+            </h2>
+            <p
+              class="fade-in-right stagger-1 text-gray-600 text-base sm:text-lg leading-relaxed mb-6 sm:mb-8"
+            >
+              Healthcare billing can be confusing and time-consuming. From
+              deciphering complex medical codes to ensuring timely submissions,
+              it's easy to feel overwhelmed. Many people miss out on
+              reimbursements simply because they lose track of their bills or
+              don't understand the submission process. Pia eliminates these pain
+              points by simplifying every step, so you can focus on your health,
+              not your paperwork.
+            </p>
+            <button
+              class="fade-in-right stagger-2 bg-primary-purple text-white font-semibold px-6 sm:px-8 py-3 rounded-full text-sm sm:text-base"
+            >
+              Discover More
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="max-w-7xl mx-auto px-4 py-20">
+      <!-- Title -->
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <h2 class="text-3xl md:text-4xl font-bold text-black">
+          Frequently Asked Questions
+        </h2>
+        <p class="mt-4 text-gray-500">
+          Lorem Ipsum is simply dummy text of the printing and typesetting
+          industry. Lorem Ipsum has been the
+        </p>
+      </div>
+
+      <!-- FAQ Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Left Column -->
+        <div class="space-y-6">
+          <!-- Item -->
+          <div class="bg-cyan-50 rounded-xl p-6">
+            <button
+              class="flex w-full justify-between items-start text-left hover:shadow-none"
+              onclick="toggleFaq(this)"
+            >
+              <span class="font-semibold text-gray-900">What is pia?</span>
+              <span class="text-gray-500 text-xl">×</span>
+            </button>
+            <div class="mt-4 text-gray-600 hidden">
+              pia is an innovative app that digitizes healthcare cost
+              management. It allows users to easily scan medical bills, submit
+              them digitally, and track their processing status – quickly,
+              securely, and paperlessly.
+            </div>
+          </div>
+
+          <!-- Item -->
+          <div class="bg-cyan-50 rounded-xl p-6">
+            <button
+              class="flex w-full justify-between items-start text-left hover:shadow-none"
+              onclick="toggleFaq(this)"
+            >
+              <span class="font-semibold text-gray-900">
+                How does submitting medical bills work?
+              </span>
+              <span class="text-gray-500 text-xl">×</span>
+            </button>
+            <div class="mt-4 text-gray-600 hidden">
+              <ol class="list-decimal pl-5 space-y-1">
+                <li>Scan your invoice with the pia app.</li>
+                <li>Check the automatically detected data.</li>
+                <li>
+                  Submit the invoice to your private health insurance provider
+                  or assistance agency with one click.
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Item (duplicate as image) -->
+          <div class="bg-cyan-50 rounded-xl p-6">
+            <button
+              class="flex w-full justify-between items-start text-left hover:shadow-none"
+              onclick="toggleFaq(this)"
+            >
+              <span class="font-semibold text-gray-900">
+                How does submitting medical bills work?
+              </span>
+              <span class="text-gray-500 text-xl">×</span>
+            </button>
+            <div class="mt-4 text-gray-600 hidden">
+              <ol class="list-decimal pl-5 space-y-1">
+                <li>Scan your invoice with the pia app.</li>
+                <li>Check the automatically detected data.</li>
+                <li>
+                  Submit the invoice to your private health insurance provider
+                  or assistance agency with one click.
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Button -->
+          <div class="mt-14 mt-14 hidden md:block">
+            <a
+              href="#"
+              class="inline-block bg-primary-purple hover:bg-purple-800 text-white px-8 py-3 rounded-full transition"
+            >
+              Discover More
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="space-y-6">
+          <!-- Item -->
+          <div class="bg-cyan-50 rounded-xl p-6">
+            <button
+              class="flex w-full justify-between items-start text-left hover:shadow-none"
+              onclick="toggleFaq(this)"
+            >
+              <span class="font-semibold text-gray-900">
+                Who is pia suitable for?
+              </span>
+              <span class="text-gray-500 text-xl">×</span>
+            </button>
+            <div class="mt-4 text-gray-600 hidden">
+              pia is aimed at:
+              <ul class="list-disc pl-5 mt-2 space-y-1">
+                <li>Privately insured</li>
+                <li>Beneficiaries</li>
+                <li>Self-employed,</li>
+                <li>
+                  who want to manage their healthcare costs easily and
+                  efficiently.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Item -->
+          <div class="bg-cyan-50 rounded-xl p-6">
+            <button
+              class="flex w-full justify-between items-start text-left hover:shadow-none"
+              onclick="toggleFaq(this)"
+            >
+              <span class="font-semibold text-gray-900">
+                Who is pia suitable for?
+              </span>
+              <span class="text-gray-500 text-xl">×</span>
+            </button>
+            <div class="mt-4 text-gray-600 hidden">
+              pia is aimed at:
+              <ul class="list-disc pl-5 mt-2 space-y-1">
+                <li>Privately insured</li>
+                <li>Beneficiaries</li>
+                <li>Self-employed,</li>
+                <li>
+                  who want to manage their healthcare costs easily and
+                  efficiently.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Item -->
+          <div class="bg-cyan-50 rounded-xl p-6">
+            <button
+              class="flex w-full justify-between items-start text-left hover:shadow-none"
+              onclick="toggleFaq(this)"
+            >
+              <span class="font-semibold text-gray-900">
+                Who is pia suitable for?
+              </span>
+              <span class="text-gray-500 text-xl">×</span>
+            </button>
+            <div class="mt-4 text-gray-600 hidden">
+              pia is aimed at:
+              <ul class="list-disc pl-5 mt-2 space-y-1">
+                <li>Privately insured</li>
+                <li>Beneficiaries</li>
+                <li>Self-employed,</li>
+                <li>
+                  who want to manage their healthcare costs easily and
+                  efficiently.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-14 block md:hidden">
+        <a
+          href="#"
+          class="inline-block bg-primary-purple hover:bg-purple-800 text-white px-8 py-3 rounded-full transition"
+        >
+          Discover More
+        </a>
+      </div>
+    </section>
+
+    <script>
+      function toggleFaq(button) {
+        const content = button.nextElementSibling;
+        content.classList.toggle("hidden");
+      }
+    </script>
+
+    <!-- Download CTA Section -->
+    <section class="py-12 sm:py-16 lg:py-20">
+      <div
+        class="section-bg w-full bg-cover bg-no-repeat bg-bottom bg-[#4BCFDF] pt-20 max-w-[1840px] mx-auto rounded-[24px]"
+        style="background-image: url('assets/section-7-bg.jpg')"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-end">
+            <div class="pb-28">
+              <h2
+                class="fade-in-left text-[#3E04A5] text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4 sm:mb-6 ff-Karla"
+              >
+                DDownload pia as an app soon
+              </h2>
+              <p
+                class="fade-in-left stagger-1 text-white text-base sm:text-lg leading-relaxed mb-6 sm:mb-8"
+              >
+                Experience easy billing with your insurance and benefits –
+                download the app soon and benefit!
+              </p>
+              <button
+                class="fade-in-left stagger-2 bg-white text-primary-purple font-semibold px-6 sm:px-8 py-3 rounded-full text-sm sm:text-base"
+              >
+                Contact Us
+              </button>
+            </div>
+            <div class="relative mt-8 lg:mt-0">
+              <img
+                src="assets/mockup-45.png"
+                alt="Download pia app"
+                class="fade-in-right w-full max-w-md lg:max-w-lg mx-auto image-hover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative bg-[#1f1f1f] text-white overflow-hidden">
+      <!-- Right background circle -->
+      <div
+        class="absolute right-[0] bottom-[0] w-[520px] h-[520px] opacity-80 hidden md:block"
+      >
+        <img
+          src="assets/pia-round-logo-shape.png"
+          alt="pia background"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <!-- Main content -->
+      <div class="relative max-w-7xl mx-auto px-6 py-20">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-12">
+          <!-- Left: Logo + Newsletter -->
+          <div class="md:col-span-2">
+            <a href="index.html" class="flex items-center gap-3 mb-6">
+              <img src="assets/pia-round-logo3.png" alt="pia logo" class="" />
+            </a>
+
+            <h3 class="text-xl font-medium mb-6">
+              Subscribe to our newsletter
+            </h3>
+
+            <div class="relative border-b border-gray-500 pb-2 max-w-sm">
+              <input
+                type="email"
+                placeholder="Email address"
+                class="w-full bg-transparent placeholder-gray-400 focus:outline-none pr-10"
+              />
+              <span class="absolute right-0 top-1 text-xl cursor-pointer">
+                <svg
+                  width="8"
+                  height="13"
+                  viewBox="0 0 8 13"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M0 11.2907L4.9517 6.4L0 1.50933L1.52817 0L8.00804 6.4L1.52817 12.8L0 11.2907Z"
+                    fill="white"
+                  />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Column 1 -->
+          <div>
+            <h4 class="font-semibold mb-4">Pia</h4>
+            <ul class="space-y-2 text-gray-300">
+              <li>The pia app</li>
+              <li>About pia</li>
+              <li>For practices</li>
+              <li>contact</li>
+              <li>Advantages of pia</li>
+            </ul>
+          </div>
+
+          <!-- Column 2 -->
+          <div>
+            <h4 class="font-semibold mb-4">Pia</h4>
+            <ul class="space-y-2 text-gray-300">
+              <li>The pia app</li>
+              <li>About pia</li>
+              <li>For practices</li>
+              <li>contact</li>
+              <li>Advantages of pia</li>
+            </ul>
+          </div>
+
+          <!-- Column 3 -->
+          <div>
+            <h4 class="font-semibold mb-4">Pia</h4>
+            <ul class="space-y-2 text-gray-300">
+              <li>The pia app</li>
+              <li>About pia</li>
+              <li>For practices</li>
+              <li>contact</li>
+              <li>Advantages of pia</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div
+          class="border-t border-gray-700 mt-16 pt-8 flex flex-col md:flex-row justify-between items-center gap-6"
+        >
+          <!-- Legal -->
+          <div class="flex gap-8 text-sm text-gray-400">
+            <a href="#" class="hover:text-white">Terms & Conditions</a>
+            <a href="#" class="hover:text-white">Privacy Policy</a>
+          </div>
+
+          <!-- Social -->
+          <div class="flex gap-6 text-xl text-gray-300">
+            <a href="#" class="hover:text-white">f</a>
+            <a href="#" class="hover:text-white">𝕏</a>
+            <a href="#" class="hover:text-white">◎</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile Menu Toggle
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const closeMenu = document.getElementById("closeMenu");
+      const menuOverlay = document.getElementById("menuOverlay");
+      const body = document.body;
+
+      function openMenu() {
+        mobileMenu.classList.remove("closed");
+        mobileMenu.classList.add("open");
+        menuOverlay.classList.remove("hidden");
+        body.classList.add("menu-open");
+      }
+
+      function closeMenuFunc() {
+        mobileMenu.classList.remove("open");
+        mobileMenu.classList.add("closed");
+        menuOverlay.classList.add("hidden");
+        body.classList.remove("menu-open");
+      }
+
+      hamburger.addEventListener("click", openMenu);
+      closeMenu.addEventListener("click", closeMenuFunc);
+      menuOverlay.addEventListener("click", closeMenuFunc);
+
+      const mobileMenuLinks = mobileMenu.querySelectorAll("a");
+      mobileMenuLinks.forEach((link) => {
+        link.addEventListener("click", closeMenuFunc);
+      });
+
+      // Video Modal
+      const watchVideoBtn = document.getElementById("watchVideoBtn");
+      const videoModal = document.getElementById("videoModal");
+      const closeVideoModal = document.getElementById("closeVideoModal");
+      const videoFrame = document.getElementById("videoFrame");
+
+      function openVideoModal() {
+        videoModal.classList.add("active");
+        videoFrame.src = "https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1";
+        body.style.overflow = "hidden";
+      }
+
+      function closeVideoModalFunc() {
+        videoModal.classList.remove("active");
+        videoFrame.src = "";
+        body.style.overflow = "";
+      }
+
+      watchVideoBtn.addEventListener("click", openVideoModal);
+      closeVideoModal.addEventListener("click", closeVideoModalFunc);
+      videoModal.addEventListener("click", function (e) {
+        if (e.target === videoModal) {
+          closeVideoModalFunc();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          closeVideoModalFunc();
+          closeMenuFunc();
+        }
+      });
+
+      // FAQ Accordion
+      const faqQuestions = document.querySelectorAll(".faq-question");
+
+      faqQuestions.forEach((question) => {
+        question.addEventListener("click", function () {
+          const faqId = this.getAttribute("data-faq");
+          const answer = document.querySelector(`[data-faq-answer="${faqId}"]`);
+          const icon = this.querySelector(".faq-icon");
+          const isOpen = answer.classList.contains("open");
+
+          document.querySelectorAll(".faq-answer").forEach((item) => {
+            if (item !== answer) {
+              item.classList.remove("open");
+            }
+          });
+          document.querySelectorAll(".faq-icon").forEach((item) => {
+            if (item !== icon) {
+              item.classList.remove("rotate-180");
+            }
+          });
+
+          if (isOpen) {
+            answer.classList.remove("open");
+            icon.classList.remove("rotate-180");
+          } else {
+            answer.classList.add("open");
+            icon.classList.add("rotate-180");
+          }
+        });
+      });
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          const href = this.getAttribute("href");
+          if (href !== "#" && href !== "") {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+              target.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }
+          }
+        });
+      });
+
+      // Scroll Animation Observer
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, observerOptions);
+
+      // Observe all animated elements
+      document.addEventListener("DOMContentLoaded", function () {
+        const animatedElements = document.querySelectorAll(
+          ".fade-in, .fade-in-left, .fade-in-right, .scale-in"
+        );
+        animatedElements.forEach((el) => observer.observe(el));
+      });
+    </script>
+  </body>
+</html>
