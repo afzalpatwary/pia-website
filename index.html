@@ -211,64 +211,99 @@
     </style>
   </head>
   <body class="bg-white">
-    <!-- header-area -->
-    <div
-      class="header-area w-full bg-cover bg-center bg-no-repeat max-w-[1840px] mx-auto lg:mt-[40px] lg:rounded-[24px]"
-      style="background-image: url('assets/header-bg.png')"
-    >
-      <!-- Navigation -->
-      <header class="bg-transparent py-[22px]">
-        <div class="max-w-7xl mx-auto px-4 py-3 sm:py-4">
-          <nav class="flex items-center justify-between">
-            <div class="flex items-center gap-8 lg:gap-12">
-              <a
-                href="#"
-                class="bg-primary-purple rounded-full w-10 h-10 sm:w-[104px] sm:h-[104px] flex items-center justify-center flex-shrink-0 hover:scale-105 transition-transform duration-300"
-              >
-                <img src="assets/pia-round-logo 1.svg" alt="logo" />
-              </a>
-              <div class="hidden md:flex items-center gap-6 lg:gap-8">
+    <!-- Main Container with proper padding -->
+    <div class="px-4 sm:px-6 lg:px-8 xl:px-12">
+      <!-- header-area -->
+      <div
+        class="header-area w-full bg-center bg-no-repeat max-w-[1440px] mx-auto lg:mt-[40px] rounded-[24px] w-full bg-cover bg-top bg-no-repeat"
+        style="background-image: url('assets/header-bg.png')"
+      >
+        <!-- Navigation -->
+        <header class="bg-transparent py-[22px]">
+          <div class="max-w-7xl mx-auto px-4 py-3 sm:py-4">
+            <nav class="flex items-center justify-between">
+              <div class="flex items-center gap-8 lg:gap-12">
                 <a
-                  href="#about"
-                  class="text-white font-medium text-[18px] xl:text-[24px] hover:scale-105"
-                  >About pia</a
+                  href="index.html"
+                  class="bg-primary-purple rounded-full flex items-center justify-center flex-shrink-0 hover:scale-105 transition-transform duration-300"
                 >
-                <a
-                  href="#works"
-                  class="text-white font-medium text-[18px] xl:text-[24px] hover:scale-105"
-                  >How it works</a
-                >
-                <a
-                  href="#benefits"
-                  class="text-white font-medium text-[18px] xl:text-[24px] hover:scale-105"
-                  >Our benefits</a
-                >
+                  <img src="assets/pia-round-logo 1.svg" alt="logo" />
+                </a>
+                <div class="hidden lg:flex items-center gap-6 lg:gap-8">
+                  <a
+                    href="#about"
+                    class="text-white font-medium text-[18px] xl:text-[24px] hover:scale-105"
+                    >About pia</a
+                  >
+                  <a
+                    href="#works"
+                    class="text-white font-medium text-[18px] xl:text-[24px] hover:scale-105"
+                    >How it works</a
+                  >
+                  <a
+                    href="#benefits"
+                    class="text-white font-medium text-[18px] xl:text-[24px] hover:scale-105"
+                    >Our benefits</a
+                  >
+                </div>
               </div>
-            </div>
-            <div class="flex items-center gap-2 sm:gap-3">
-              <a
-                href="#"
-                class="hidden sm:inline-block hover:scale-105 transition-transform duration-300 rounded-xs"
-              >
-                <img
-                  src="assets/apple-app.svg"
-                  alt="Download on App Store"
-                  class="rounded-[10px]"
-                />
-              </a>
-              <a
-                href="#"
-                class="hidden sm:inline-block hover:scale-105 transition-transform duration-300 rounded-xs"
-              >
-                <img
-                  src="assets/google-play.svg"
-                  alt="Get it on Google Play"
-                  class="rounded-[10px]"
-                />
-              </a>
+              <div class="flex items-center gap-2 sm:gap-3">
+                <a
+                  href="#"
+                  class="hidden sm:inline-block hover:scale-105 transition-transform duration-300 rounded-xs"
+                >
+                  <img
+                    src="assets/apple-app.svg"
+                    alt="Download on App Store"
+                    class="rounded-[10px]"
+                  />
+                </a>
+                <a
+                  href="#"
+                  class="hidden sm:inline-block hover:scale-105 transition-transform duration-300 rounded-xs"
+                >
+                  <img
+                    src="assets/google-play.svg"
+                    alt="Get it on Google Play"
+                    class="rounded-[10px]"
+                  />
+                </a>
+                <button
+                  id="hamburger"
+                  class="lg:hidden text-white p-2 hover:scale-110 transition-transform duration-300"
+                >
+                  <svg
+                    class="w-6 h-6"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M4 6h16M4 12h16M4 18h16"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </nav>
+          </div>
+        </header>
+
+        <!-- Mobile Menu -->
+        <div
+          id="mobileMenu"
+          class="mobile-menu closed fixed inset-y-0 right-0 w-64 bg-primary-purple z-50 shadow-xl lg:hidden"
+        >
+          <div class="flex flex-col h-full">
+            <div
+              class="flex items-center justify-between p-4 border-b border-white/20"
+            >
+              <span class="text-white font-bold text-lg">Menu</span>
               <button
-                id="hamburger"
-                class="md:hidden text-white p-2 hover:scale-110 transition-transform duration-300"
+                id="closeMenu"
+                class="text-white p-2 hover:rotate-90 transition-transform duration-300"
               >
                 <svg
                   class="w-6 h-6"
@@ -280,31 +315,224 @@
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     stroke-width="2"
-                    d="M4 6h16M4 12h16M4 18h16"
+                    d="M6 18L18 6M6 6l12 12"
                   />
                 </svg>
               </button>
             </div>
-          </nav>
+            <nav class="flex flex-col p-6 space-y-4">
+              <a
+                href="#about"
+                class="text-white font-medium text-base hover:translate-x-2 transition-transform duration-300"
+                >About pia</a
+              >
+              <a
+                href="#works"
+                class="text-white font-medium text-base hover:translate-x-2 transition-transform duration-300"
+                >How it works</a
+              >
+              <a
+                href="#benefits"
+                class="text-white font-medium text-base hover:translate-x-2 transition-transform duration-300"
+                >Our benefits</a
+              >
+              <div class="pt-4 border-t border-white/20 space-y-3">
+                <a
+                  href="#"
+                  class="block hover:scale-105 transition-transform duration-300"
+                >
+                  <img
+                    src="assets/apple-app.svg"
+                    alt="Download on App Store"
+                    class="rounded-[10px]"
+                  />
+                </a>
+                <a
+                  href="#"
+                  class="block hover:scale-105 transition-transform duration-300"
+                >
+                  <img
+                    src="assets/google-play.svg"
+                    alt="Get it on Google Play"
+                    class="rounded-[10px]"
+                  />
+                </a>
+              </div>
+            </nav>
+          </div>
         </div>
-      </header>
 
-      <!-- Mobile Menu -->
-      <div
-        id="mobileMenu"
-        class="mobile-menu closed fixed inset-y-0 right-0 w-64 bg-primary-purple z-50 shadow-xl md:hidden"
-      >
-        <div class="flex flex-col h-full">
-          <div
-            class="flex items-center justify-between p-4 border-b border-white/20"
-          >
-            <span class="text-white font-bold text-lg">Menu</span>
+        <!-- Mobile Menu Overlay -->
+        <div
+          id="menuOverlay"
+          class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"
+        ></div>
+
+        <!-- Hero Section -->
+        <section class="relative">
+          <div class="hero-bg py-12 sm:py-16 lg:py-[125px]">
+            <div class="max-w-7xl mx-auto px-4">
+              <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+                <div>
+                  <h1
+                    class="fade-in text-primary-purple text-4xl sm:text-5xl lg:text-6xl font-medium leading-tight mb-4 sm:mb-6 ff-Karla"
+                  >
+                    Endlich. <b>Einfach.</b><br />Einreichen.
+                  </h1>
+                  <p
+                    class="fade-in stagger-1 text-white text-base sm:text-lg mb-6 sm:mb-8 leading-relaxed"
+                  >
+                    pia is an innovative web app that digitizes and simplifies
+                    healthcare cost management. It allows users to quickly scan
+                    medical bills, submit them digitally, and conveniently track
+                    their processing status.
+                  </p>
+                  <div
+                    class="fade-in stagger-2 bg-primary-purple rounded-2xl p-5 sm:p-6 mb-6 sm:mb-8 inline-block mb-[35px]"
+                  >
+                    <ul class="space-y-3">
+                      <li
+                        class="flex items-start gap-2 font-semibold text-white text-sm items-center sm:text-[18px]"
+                      >
+                        <svg
+                          width="6"
+                          height="6"
+                          viewBox="0 0 17 17"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M6.82913 0.454373C7.56686 -0.151453 8.62991 -0.151453 9.36765 0.454373L9.80125 0.810442C10.1905 1.1301 10.6861 1.29111 11.1889 1.26131L11.7489 1.2281C12.7019 1.17161 13.5619 1.79646 13.8027 2.72021L13.9442 3.26314C14.0712 3.75055 14.3774 4.17209 14.8017 4.44352L15.2744 4.74586C16.0785 5.26028 16.407 6.2713 16.0588 7.16014L15.8542 7.68255C15.6704 8.15154 15.6704 8.67259 15.8542 9.14158L16.0588 9.66399C16.407 10.5528 16.0785 11.5638 15.2744 12.0783L14.8017 12.3806C14.3774 12.652 14.0712 13.0736 13.9442 13.561L13.8027 14.1039C13.5619 15.0277 12.7019 15.6525 11.7489 15.596L11.1889 15.5628C10.6861 15.533 10.1905 15.694 9.80125 16.0137L9.36765 16.3698C8.62991 16.9756 7.56686 16.9756 6.82913 16.3698L6.39553 16.0137C6.00626 15.694 5.51072 15.533 5.00791 15.5628L4.44783 15.596C3.49489 15.6525 2.63487 15.0277 2.39412 14.1039L2.25262 13.561C2.1256 13.0736 1.81933 12.652 1.39503 12.3806L0.922399 12.0783C0.11825 11.5638 -0.210249 10.5528 0.137952 9.66399L0.342604 9.14158C0.52633 8.67259 0.52633 8.15154 0.342604 7.68255L0.137952 7.16014C-0.210249 6.2713 0.118251 5.26028 0.922399 4.74586L1.39503 4.44352C1.81933 4.17209 2.1256 3.75055 2.25262 3.26314L2.39412 2.72021C2.63487 1.79646 3.49489 1.17161 4.44783 1.2281L5.00791 1.26131C5.51072 1.29111 6.00627 1.1301 6.39553 0.810442L6.82913 0.454373Z"
+                            fill="white"
+                          />
+                        </svg>
+
+                        <span>Digital efficiency</span>
+                      </li>
+                      <li
+                        class="flex items-start gap-2 font-semibold text-white text-sm items-center sm:text-[18px]"
+                      >
+                        <svg
+                          width="6"
+                          height="6"
+                          viewBox="0 0 17 17"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M6.82913 0.454373C7.56686 -0.151453 8.62991 -0.151453 9.36765 0.454373L9.80125 0.810442C10.1905 1.1301 10.6861 1.29111 11.1889 1.26131L11.7489 1.2281C12.7019 1.17161 13.5619 1.79646 13.8027 2.72021L13.9442 3.26314C14.0712 3.75055 14.3774 4.17209 14.8017 4.44352L15.2744 4.74586C16.0785 5.26028 16.407 6.2713 16.0588 7.16014L15.8542 7.68255C15.6704 8.15154 15.6704 8.67259 15.8542 9.14158L16.0588 9.66399C16.407 10.5528 16.0785 11.5638 15.2744 12.0783L14.8017 12.3806C14.3774 12.652 14.0712 13.0736 13.9442 13.561L13.8027 14.1039C13.5619 15.0277 12.7019 15.6525 11.7489 15.596L11.1889 15.5628C10.6861 15.533 10.1905 15.694 9.80125 16.0137L9.36765 16.3698C8.62991 16.9756 7.56686 16.9756 6.82913 16.3698L6.39553 16.0137C6.00626 15.694 5.51072 15.533 5.00791 15.5628L4.44783 15.596C3.49489 15.6525 2.63487 15.0277 2.39412 14.1039L2.25262 13.561C2.1256 13.0736 1.81933 12.652 1.39503 12.3806L0.922399 12.0783C0.11825 11.5638 -0.210249 10.5528 0.137952 9.66399L0.342604 9.14158C0.52633 8.67259 0.52633 8.15154 0.342604 7.68255L0.137952 7.16014C-0.210249 6.2713 0.118251 5.26028 0.922399 4.74586L1.39503 4.44352C1.81933 4.17209 2.1256 3.75055 2.25262 3.26314L2.39412 2.72021C2.63487 1.79646 3.49489 1.17161 4.44783 1.2281L5.00791 1.26131C5.51072 1.29111 6.00627 1.1301 6.39553 0.810442L6.82913 0.454373Z"
+                            fill="white"
+                          />
+                        </svg>
+                        <span>Integrated payment function</span>
+                      </li>
+                      <li
+                        class="flex items-start gap-2 font-semibold text-white text-sm items-center sm:text-[18px]"
+                      >
+                        <svg
+                          width="6"
+                          height="6"
+                          viewBox="0 0 17 17"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M6.82913 0.454373C7.56686 -0.151453 8.62991 -0.151453 9.36765 0.454373L9.80125 0.810442C10.1905 1.1301 10.6861 1.29111 11.1889 1.26131L11.7489 1.2281C12.7019 1.17161 13.5619 1.79646 13.8027 2.72021L13.9442 3.26314C14.0712 3.75055 14.3774 4.17209 14.8017 4.44352L15.2744 4.74586C16.0785 5.26028 16.407 6.2713 16.0588 7.16014L15.8542 7.68255C15.6704 8.15154 15.6704 8.67259 15.8542 9.14158L16.0588 9.66399C16.407 10.5528 16.0785 11.5638 15.2744 12.0783L14.8017 12.3806C14.3774 12.652 14.0712 13.0736 13.9442 13.561L13.8027 14.1039C13.5619 15.0277 12.7019 15.6525 11.7489 15.596L11.1889 15.5628C10.6861 15.533 10.1905 15.694 9.80125 16.0137L9.36765 16.3698C8.62991 16.9756 7.56686 16.9756 6.82913 16.3698L6.39553 16.0137C6.00626 15.694 5.51072 15.533 5.00791 15.5628L4.44783 15.596C3.49489 15.6525 2.63487 15.0277 2.39412 14.1039L2.25262 13.561C2.1256 13.0736 1.81933 12.652 1.39503 12.3806L0.922399 12.0783C0.11825 11.5638 -0.210249 10.5528 0.137952 9.66399L0.342604 9.14158C0.52633 8.67259 0.52633 8.15154 0.342604 7.68255L0.137952 7.16014C-0.210249 6.2713 0.118251 5.26028 0.922399 4.74586L1.39503 4.44352C1.81933 4.17209 2.1256 3.75055 2.25262 3.26314L2.39412 2.72021C2.63487 1.79646 3.49489 1.17161 4.44783 1.2281L5.00791 1.26131C5.51072 1.29111 6.00627 1.1301 6.39553 0.810442L6.82913 0.454373Z"
+                            fill="white"
+                          />
+                        </svg>
+                        <span
+                          >Time savings and overview<br
+                            class="hidden sm:inline"
+                        /></span>
+                      </li>
+                      <li
+                        class="flex items-start gap-2 font-semibold text-white text-sm items-center sm:text-[18px]"
+                      >
+                        <svg
+                          width="6"
+                          height="6"
+                          viewBox="0 0 17 17"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M6.82913 0.454373C7.56686 -0.151453 8.62991 -0.151453 9.36765 0.454373L9.80125 0.810442C10.1905 1.1301 10.6861 1.29111 11.1889 1.26131L11.7489 1.2281C12.7019 1.17161 13.5619 1.79646 13.8027 2.72021L13.9442 3.26314C14.0712 3.75055 14.3774 4.17209 14.8017 4.44352L15.2744 4.74586C16.0785 5.26028 16.407 6.2713 16.0588 7.16014L15.8542 7.68255C15.6704 8.15154 15.6704 8.67259 15.8542 9.14158L16.0588 9.66399C16.407 10.5528 16.0785 11.5638 15.2744 12.0783L14.8017 12.3806C14.3774 12.652 14.0712 13.0736 13.9442 13.561L13.8027 14.1039C13.5619 15.0277 12.7019 15.6525 11.7489 15.596L11.1889 15.5628C10.6861 15.533 10.1905 15.694 9.80125 16.0137L9.36765 16.3698C8.62991 16.9756 7.56686 16.9756 6.82913 16.3698L6.39553 16.0137C6.00626 15.694 5.51072 15.533 5.00791 15.5628L4.44783 15.596C3.49489 15.6525 2.63487 15.0277 2.39412 14.1039L2.25262 13.561C2.1256 13.0736 1.81933 12.652 1.39503 12.3806L0.922399 12.0783C0.11825 11.5638 -0.210249 10.5528 0.137952 9.66399L0.342604 9.14158C0.52633 8.67259 0.52633 8.15154 0.342604 7.68255L0.137952 7.16014C-0.210249 6.2713 0.118251 5.26028 0.922399 4.74586L1.39503 4.44352C1.81933 4.17209 2.1256 3.75055 2.25262 3.26314L2.39412 2.72021C2.63487 1.79646 3.49489 1.17161 4.44783 1.2281L5.00791 1.26131C5.51072 1.29111 6.00627 1.1301 6.39553 0.810442L6.82913 0.454373Z"
+                            fill="white"
+                          />
+                        </svg>
+                        <span
+                          >pia will be available very soon<br
+                            class="hidden sm:inline"
+                        /></span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div
+                    class="fade-in stagger-3 flex flex-col sm:flex-row items-start sm:items-center gap-4"
+                  >
+                    <button
+                      class="bg-white text-primary-purple font-semibold px-6 sm:px-8 py-3 rounded-full text-sm sm:text-base"
+                    >
+                      Explore More
+                    </button>
+                    <button
+                      id="watchVideoBtn"
+                      class="flex items-center gap-2 text-white font-medium text-sm sm:text-base hover:shadow-none hover:gap-2 transition-all duration-300"
+                    >
+                      <svg
+                        class="w-5 h-5 sm:w-6 sm:h-6"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <circle
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          stroke-width="2"
+                        />
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          stroke-width="2"
+                          d="M10 8l6 4-6 4V8z"
+                        />
+                      </svg>
+                      <span>Watch Video</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="relative mt-8 lg:mt-0">
+                  <img
+                    src="assets/mockups.png"
+                    alt="pia app interface"
+                    class="scale-in w-full max-w-md lg:max-w-lg mx-auto image-hover lg:-mb-[230px]"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+          <img
+            class="absolute bottom-[35px] left-[35%]"
+            src="assets/drw-shape.svg"
+            alt="drw-shape"
+          />
+        </section>
+
+        <!-- Video Modal -->
+        <div
+          id="videoModal"
+          class="modal fixed inset-0 bg-black/80 z-50 items-center justify-center p-4"
+        >
+          <div class="relative w-full max-w-4xl">
             <button
-              id="closeMenu"
-              class="text-white p-2 hover:rotate-90 transition-transform duration-300"
+              id="closeVideoModal"
+              class="absolute -top-10 right-0 text-white hover:rotate-90 transition-all duration-300"
             >
               <svg
-                class="w-6 h-6"
+                class="w-8 h-8"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -317,245 +545,21 @@
                 />
               </svg>
             </button>
-          </div>
-          <nav class="flex flex-col p-6 space-y-4">
-            <a
-              href="#about"
-              class="text-white font-medium text-base hover:translate-x-2 transition-transform duration-300"
-              >About pia</a
-            >
-            <a
-              href="#works"
-              class="text-white font-medium text-base hover:translate-x-2 transition-transform duration-300"
-              >How it works</a
-            >
-            <a
-              href="#benefits"
-              class="text-white font-medium text-base hover:translate-x-2 transition-transform duration-300"
-              >Our benefits</a
-            >
-            <div class="pt-4 border-t border-white/20 space-y-3">
-              <a
-                href="#"
-                class="block hover:scale-105 transition-transform duration-300"
-              >
-                <img
-                  src="assets/apple-app.svg"
-                  alt="Download on App Store"
-                  class="rounded-[10px]"
-                />
-              </a>
-              <a
-                href="#"
-                class="block hover:scale-105 transition-transform duration-300"
-              >
-                <img
-                  src="assets/google-play.svg"
-                  alt="Get it on Google Play"
-                  class="rounded-[10px]"
-                />
-              </a>
-            </div>
-          </nav>
-        </div>
-      </div>
-
-      <!-- Mobile Menu Overlay -->
-      <div
-        id="menuOverlay"
-        class="fixed inset-0 bg-black/50 z-40 hidden md:hidden"
-      ></div>
-
-      <!-- Hero Section -->
-      <section class="relative">
-        <div class="hero-bg py-12 sm:py-16 lg:py-[125px]">
-          <div class="max-w-7xl mx-auto px-4">
-            <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-              <div>
-                <h1
-                  class="fade-in text-primary-purple text-4xl sm:text-5xl lg:text-6xl font-medium leading-tight mb-4 sm:mb-6 ff-Karla"
-                >
-                  Endlich. <b>Einfach.</b><br />Einreichen.
-                </h1>
-                <p
-                  class="fade-in stagger-1 text-white text-base sm:text-lg mb-6 sm:mb-8 leading-relaxed"
-                >
-                  pia is an innovative web app that digitizes and simplifies
-                  healthcare cost management. It allows users to quickly scan
-                  medical bills, submit them digitally, and conveniently track
-                  their processing status.
-                </p>
-                <div
-                  class="fade-in stagger-2 bg-primary-purple rounded-2xl p-5 sm:p-6 mb-6 sm:mb-8 inline-block mb-[35px]"
-                >
-                  <ul class="space-y-3">
-                    <li
-                      class="flex items-start gap-2 font-semibold text-white text-sm items-center sm:text-[18px]"
-                    >
-                      <svg
-                        width="6"
-                        height="6"
-                        viewBox="0 0 17 17"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M6.82913 0.454373C7.56686 -0.151453 8.62991 -0.151453 9.36765 0.454373L9.80125 0.810442C10.1905 1.1301 10.6861 1.29111 11.1889 1.26131L11.7489 1.2281C12.7019 1.17161 13.5619 1.79646 13.8027 2.72021L13.9442 3.26314C14.0712 3.75055 14.3774 4.17209 14.8017 4.44352L15.2744 4.74586C16.0785 5.26028 16.407 6.2713 16.0588 7.16014L15.8542 7.68255C15.6704 8.15154 15.6704 8.67259 15.8542 9.14158L16.0588 9.66399C16.407 10.5528 16.0785 11.5638 15.2744 12.0783L14.8017 12.3806C14.3774 12.652 14.0712 13.0736 13.9442 13.561L13.8027 14.1039C13.5619 15.0277 12.7019 15.6525 11.7489 15.596L11.1889 15.5628C10.6861 15.533 10.1905 15.694 9.80125 16.0137L9.36765 16.3698C8.62991 16.9756 7.56686 16.9756 6.82913 16.3698L6.39553 16.0137C6.00626 15.694 5.51072 15.533 5.00791 15.5628L4.44783 15.596C3.49489 15.6525 2.63487 15.0277 2.39412 14.1039L2.25262 13.561C2.1256 13.0736 1.81933 12.652 1.39503 12.3806L0.922399 12.0783C0.11825 11.5638 -0.210249 10.5528 0.137952 9.66399L0.342604 9.14158C0.52633 8.67259 0.52633 8.15154 0.342604 7.68255L0.137952 7.16014C-0.210249 6.2713 0.118251 5.26028 0.922399 4.74586L1.39503 4.44352C1.81933 4.17209 2.1256 3.75055 2.25262 3.26314L2.39412 2.72021C2.63487 1.79646 3.49489 1.17161 4.44783 1.2281L5.00791 1.26131C5.51072 1.29111 6.00627 1.1301 6.39553 0.810442L6.82913 0.454373Z"
-                          fill="white"
-                        />
-                      </svg>
-
-                      <span>Digital efficiency</span>
-                    </li>
-                    <li
-                      class="flex items-start gap-2 font-semibold text-white text-sm items-center sm:text-[18px]"
-                    >
-                      <svg
-                        width="6"
-                        height="6"
-                        viewBox="0 0 17 17"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M6.82913 0.454373C7.56686 -0.151453 8.62991 -0.151453 9.36765 0.454373L9.80125 0.810442C10.1905 1.1301 10.6861 1.29111 11.1889 1.26131L11.7489 1.2281C12.7019 1.17161 13.5619 1.79646 13.8027 2.72021L13.9442 3.26314C14.0712 3.75055 14.3774 4.17209 14.8017 4.44352L15.2744 4.74586C16.0785 5.26028 16.407 6.2713 16.0588 7.16014L15.8542 7.68255C15.6704 8.15154 15.6704 8.67259 15.8542 9.14158L16.0588 9.66399C16.407 10.5528 16.0785 11.5638 15.2744 12.0783L14.8017 12.3806C14.3774 12.652 14.0712 13.0736 13.9442 13.561L13.8027 14.1039C13.5619 15.0277 12.7019 15.6525 11.7489 15.596L11.1889 15.5628C10.6861 15.533 10.1905 15.694 9.80125 16.0137L9.36765 16.3698C8.62991 16.9756 7.56686 16.9756 6.82913 16.3698L6.39553 16.0137C6.00626 15.694 5.51072 15.533 5.00791 15.5628L4.44783 15.596C3.49489 15.6525 2.63487 15.0277 2.39412 14.1039L2.25262 13.561C2.1256 13.0736 1.81933 12.652 1.39503 12.3806L0.922399 12.0783C0.11825 11.5638 -0.210249 10.5528 0.137952 9.66399L0.342604 9.14158C0.52633 8.67259 0.52633 8.15154 0.342604 7.68255L0.137952 7.16014C-0.210249 6.2713 0.118251 5.26028 0.922399 4.74586L1.39503 4.44352C1.81933 4.17209 2.1256 3.75055 2.25262 3.26314L2.39412 2.72021C2.63487 1.79646 3.49489 1.17161 4.44783 1.2281L5.00791 1.26131C5.51072 1.29111 6.00627 1.1301 6.39553 0.810442L6.82913 0.454373Z"
-                          fill="white"
-                        />
-                      </svg>
-                      <span>Integrated payment function</span>
-                    </li>
-                    <li
-                      class="flex items-start gap-2 font-semibold text-white text-sm items-center sm:text-[18px]"
-                    >
-                      <svg
-                        width="6"
-                        height="6"
-                        viewBox="0 0 17 17"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M6.82913 0.454373C7.56686 -0.151453 8.62991 -0.151453 9.36765 0.454373L9.80125 0.810442C10.1905 1.1301 10.6861 1.29111 11.1889 1.26131L11.7489 1.2281C12.7019 1.17161 13.5619 1.79646 13.8027 2.72021L13.9442 3.26314C14.0712 3.75055 14.3774 4.17209 14.8017 4.44352L15.2744 4.74586C16.0785 5.26028 16.407 6.2713 16.0588 7.16014L15.8542 7.68255C15.6704 8.15154 15.6704 8.67259 15.8542 9.14158L16.0588 9.66399C16.407 10.5528 16.0785 11.5638 15.2744 12.0783L14.8017 12.3806C14.3774 12.652 14.0712 13.0736 13.9442 13.561L13.8027 14.1039C13.5619 15.0277 12.7019 15.6525 11.7489 15.596L11.1889 15.5628C10.6861 15.533 10.1905 15.694 9.80125 16.0137L9.36765 16.3698C8.62991 16.9756 7.56686 16.9756 6.82913 16.3698L6.39553 16.0137C6.00626 15.694 5.51072 15.533 5.00791 15.5628L4.44783 15.596C3.49489 15.6525 2.63487 15.0277 2.39412 14.1039L2.25262 13.561C2.1256 13.0736 1.81933 12.652 1.39503 12.3806L0.922399 12.0783C0.11825 11.5638 -0.210249 10.5528 0.137952 9.66399L0.342604 9.14158C0.52633 8.67259 0.52633 8.15154 0.342604 7.68255L0.137952 7.16014C-0.210249 6.2713 0.118251 5.26028 0.922399 4.74586L1.39503 4.44352C1.81933 4.17209 2.1256 3.75055 2.25262 3.26314L2.39412 2.72021C2.63487 1.79646 3.49489 1.17161 4.44783 1.2281L5.00791 1.26131C5.51072 1.29111 6.00627 1.1301 6.39553 0.810442L6.82913 0.454373Z"
-                          fill="white"
-                        />
-                      </svg>
-                      <span
-                        >Time savings and overview<br class="hidden sm:inline"
-                      /></span>
-                    </li>
-                    <li
-                      class="flex items-start gap-2 font-semibold text-white text-sm items-center sm:text-[18px]"
-                    >
-                      <svg
-                        width="6"
-                        height="6"
-                        viewBox="0 0 17 17"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M6.82913 0.454373C7.56686 -0.151453 8.62991 -0.151453 9.36765 0.454373L9.80125 0.810442C10.1905 1.1301 10.6861 1.29111 11.1889 1.26131L11.7489 1.2281C12.7019 1.17161 13.5619 1.79646 13.8027 2.72021L13.9442 3.26314C14.0712 3.75055 14.3774 4.17209 14.8017 4.44352L15.2744 4.74586C16.0785 5.26028 16.407 6.2713 16.0588 7.16014L15.8542 7.68255C15.6704 8.15154 15.6704 8.67259 15.8542 9.14158L16.0588 9.66399C16.407 10.5528 16.0785 11.5638 15.2744 12.0783L14.8017 12.3806C14.3774 12.652 14.0712 13.0736 13.9442 13.561L13.8027 14.1039C13.5619 15.0277 12.7019 15.6525 11.7489 15.596L11.1889 15.5628C10.6861 15.533 10.1905 15.694 9.80125 16.0137L9.36765 16.3698C8.62991 16.9756 7.56686 16.9756 6.82913 16.3698L6.39553 16.0137C6.00626 15.694 5.51072 15.533 5.00791 15.5628L4.44783 15.596C3.49489 15.6525 2.63487 15.0277 2.39412 14.1039L2.25262 13.561C2.1256 13.0736 1.81933 12.652 1.39503 12.3806L0.922399 12.0783C0.11825 11.5638 -0.210249 10.5528 0.137952 9.66399L0.342604 9.14158C0.52633 8.67259 0.52633 8.15154 0.342604 7.68255L0.137952 7.16014C-0.210249 6.2713 0.118251 5.26028 0.922399 4.74586L1.39503 4.44352C1.81933 4.17209 2.1256 3.75055 2.25262 3.26314L2.39412 2.72021C2.63487 1.79646 3.49489 1.17161 4.44783 1.2281L5.00791 1.26131C5.51072 1.29111 6.00627 1.1301 6.39553 0.810442L6.82913 0.454373Z"
-                          fill="white"
-                        />
-                      </svg>
-                      <span
-                        >pia will be available very soon<br
-                          class="hidden sm:inline"
-                      /></span>
-                    </li>
-                  </ul>
-                </div>
-                <div
-                  class="fade-in stagger-3 flex flex-col sm:flex-row items-start sm:items-center gap-4"
-                >
-                  <button
-                    class="bg-white text-primary-purple font-semibold px-6 sm:px-8 py-3 rounded-full text-sm sm:text-base"
-                  >
-                    Explore More
-                  </button>
-                  <button
-                    id="watchVideoBtn"
-                    class="flex items-center gap-2 text-white font-medium text-sm sm:text-base hover:shadow-none hover:gap-2 transition-all duration-300"
-                  >
-                    <svg
-                      class="w-5 h-5 sm:w-6 sm:h-6"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <circle
-                        cx="12"
-                        cy="12"
-                        r="10"
-                        stroke="currentColor"
-                        stroke-width="2"
-                      />
-                      <path
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        stroke-width="2"
-                        d="M10 8l6 4-6 4V8z"
-                      />
-                    </svg>
-                    <span>Watch Video</span>
-                  </button>
-                </div>
-              </div>
-              <div class="relative mt-8 lg:mt-0">
-                <img
-                  src="assets/mockups.png"
-                  alt="pia app interface"
-                  class="scale-in w-full max-w-md lg:max-w-lg mx-auto image-hover lg:-mb-[230px]"
-                />
-              </div>
+            <div class="bg-black rounded-lg overflow-hidden aspect-video">
+              <iframe
+                id="videoFrame"
+                class="w-full h-full"
+                src=""
+                frameborder="0"
+                allow="autoplay; encrypted-media"
+                allowfullscreen
+              ></iframe>
             </div>
           </div>
         </div>
-        <img
-          class="absolute bottom-[35px] left-[35%]"
-          src="assets/drw-shape.svg"
-          alt="drw-shape"
-        />
-      </section>
-
-      <!-- Video Modal -->
-      <div
-        id="videoModal"
-        class="modal fixed inset-0 bg-black/80 z-50 items-center justify-center p-4"
-      >
-        <div class="relative w-full max-w-4xl">
-          <button
-            id="closeVideoModal"
-            class="absolute -top-10 right-0 text-white hover:rotate-90 transition-all duration-300"
-          >
-            <svg
-              class="w-8 h-8"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
-          </button>
-          <div class="bg-black rounded-lg overflow-hidden aspect-video">
-            <iframe
-              id="videoFrame"
-              class="w-full h-full"
-              src=""
-              frameborder="0"
-              allow="autoplay; encrypted-media"
-              allowfullscreen
-            ></iframe>
-          </div>
-        </div>
       </div>
+      <!-- header-area - end -->
     </div>
-    <!-- header-area - end -->
 
     <!-- Medical Bills Section -->
     <section
@@ -563,8 +567,8 @@
       class="pt-12 sm:pt-16 lg:pt-20 bg-white mt-[100px] w-full bg-cover bg-top bg-no-repeat"
       style="background-image: url('assets/section2-bg.jpg')"
     >
-      <div class="max-w-7xl mx-auto px-4">
-        <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
           <div class="order-2 lg:order-1">
             <img
               src="assets/iPhone14Pro.png"
@@ -601,7 +605,7 @@
 
     <!-- How Billing Works -->
     <section id="works" class="py-12 sm:py-16 lg:py-24">
-      <div class="max-w-7xl mx-auto px-4">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         <div class="mb-12 sm:mb-16 lg:flex gap-10 items-center">
           <h2
             class="fade-in text-gray-900 text-3xl sm:text-4xl lg:text-5xl font-bold mb-3 sm:mb-8 lg:mb-0 lg:max-w-[50%] ff-Karla"
@@ -620,7 +624,7 @@
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           <!-- Step 1 -->
           <div
-            class="fade-in stagger-1 bg-white rounded-3xl p-6 sm:p-8 text-center card-hover"
+            class="fade-in stagger-1 bg-white rounded-3xl text-center card-hover"
           >
             <div class="bg-[#4BCFDF] rounded-2xl px-4 pt-10 mb-4 sm:mb-6">
               <h3 class="text-white text-lg sm:text-xl font-bold mb-2 sm:mb-4">
@@ -632,7 +636,7 @@
                 class="w-full max-w-[200px] sm:max-w-xs mx-auto image-hover"
               />
             </div>
-            <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+            <p class="text-gray-600 text-sm sm:text-base leading-relaxed p-2">
               Security pertains to the protection of data, while privacy
               pertains to the protection of the individual user.
             </p>
@@ -640,7 +644,7 @@
 
           <!-- Step 2 -->
           <div
-            class="fade-in stagger-1 bg-white rounded-3xl p-6 sm:p-8 text-center card-hover"
+            class="fade-in stagger-1 bg-white rounded-3xl text-center card-hover"
           >
             <div class="bg-[#4BCFDF] rounded-2xl px-4 pt-10 mb-4 sm:mb-6">
               <h3 class="text-white text-lg sm:text-xl font-bold mb-2 sm:mb-4">
@@ -652,7 +656,7 @@
                 class="w-full max-w-[200px] sm:max-w-xs mx-auto image-hover"
               />
             </div>
-            <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+            <p class="text-gray-600 text-sm sm:text-base leading-relaxed p-2">
               Security pertains to the protection of data, while privacy
               pertains to the protection of the individual user.
             </p>
@@ -660,7 +664,7 @@
 
           <!-- Step 3 -->
           <div
-            class="fade-in stagger-1 bg-white rounded-3xl p-6 sm:p-8 text-center card-hover"
+            class="fade-in stagger-1 bg-white rounded-3xl text-center card-hover"
           >
             <div class="bg-[#4BCFDF] rounded-2xl px-4 pt-10 mb-4 sm:mb-6">
               <h3 class="text-white text-lg sm:text-xl font-bold mb-2 sm:mb-4">
@@ -672,7 +676,7 @@
                 class="w-full max-w-[200px] sm:max-w-xs mx-auto image-hover"
               />
             </div>
-            <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+            <p class="text-gray-600 text-sm sm:text-base leading-relaxed p-2">
               Security pertains to the protection of data, while privacy
               pertains to the protection of the individual user.
             </p>
@@ -682,9 +686,12 @@
     </section>
 
     <!-- Why pia Section -->
-    <section id="benefits" class="py-12 sm:py-16 lg:py-20">
+    <section
+      id="benefits"
+      class="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 xl:px-12"
+    >
       <div
-        class="section-bg w-full bg-cover bg-no-repeat bg-bottom bg-[#3E04A5] max-w-[1840px] mx-auto rounded-[24px]"
+        class="section-bg w-full bg-no-repeat bg-bottom max-w-[1440px] mx-auto rounded-[24px] w-full bg-cover bg-top bg-no-repeat"
         style="background-image: url('assets/section-3bg.jpg')"
       >
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -729,8 +736,8 @@
       class="py-12 sm:py-16 lg:py-20 bg-white w-full bg-cover bg-top bg-no-repeat"
       style="background-image: url('assets/section4-bg.jpg')"
     >
-      <div class="max-w-7xl mx-auto px-4">
-        <div class="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
           <div class="order-2 lg:order-1">
             <img
               src="assets/iPhone14Pro3.png"
@@ -766,7 +773,7 @@
     </section>
 
     <!-- FAQ Section -->
-    <section class="max-w-7xl mx-auto px-4 py-20">
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-20">
       <!-- Title -->
       <div class="text-center max-w-3xl mx-auto mb-14">
         <h2 class="text-3xl md:text-4xl font-bold text-black">
@@ -953,9 +960,9 @@
     </script>
 
     <!-- Download CTA Section -->
-    <section class="py-12 sm:py-16 lg:py-20">
+    <section class="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 xl:px-12">
       <div
-        class="section-bg w-full bg-cover bg-no-repeat bg-bottom bg-[#4BCFDF] pt-20 max-w-[1840px] mx-auto rounded-[24px]"
+        class="section-bg w-full bg-no-repeat bg-bottom pt-20 max-w-[1440px] mx-auto rounded-[24px] w-full bg-cover bg-top bg-no-repeat"
         style="background-image: url('assets/section-7-bg.jpg')"
       >
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -964,7 +971,7 @@
               <h2
                 class="fade-in-left text-[#3E04A5] text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4 sm:mb-6 ff-Karla"
               >
-                DDownload pia as an app soon
+                Download pia as an app soon
               </h2>
               <p
                 class="fade-in-left stagger-1 text-white text-base sm:text-lg leading-relaxed mb-6 sm:mb-8"
